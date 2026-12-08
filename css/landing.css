@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Landing Page Styles
+   ========================================================================== */
+
+.hero-section {
+  padding: 2.75rem 0 3.25rem;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  margin-bottom: 0.9rem;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.14;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.07rem;
+  color: var(--color-ink-secondary);
+  max-width: 58ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  font-size: 0.86rem;
+  color: var(--color-ink-muted);
+}
+
+.hero-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-preview-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-md);
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.preview-lesson-row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bilingual-pill {
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+}
+
+.bilingual-pill .en-line {
+  font-weight: 700;
+  color: var(--color-ink);
+  font-size: 1.02rem;
+}
+
+.bilingual-pill .om-line {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* Sections */
+.landing-section {
+  padding: 3.25rem 0;
+}
+
+.landing-section-alt {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-head {
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 800;
+}
+
+.section-head p {
+  color: var(--color-ink-secondary);
+  margin-bottom: 0;
+}
+
+.grid-3 {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: 1fr;
+}
+
+.grid-2 {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+.step-number {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  margin-bottom: 0.85rem;
+}
+
+/* Course Preview Strip */
+.module-preview-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.module-preview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.module-preview-topics {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-secondary);
+}
+
+/* Interactive AI Tutor Demo on Landing */
+.tutor-demo-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.tutor-demo-messages {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: var(--color-bg);
+  min-height: 230px;
+}
+
+.demo-bubble {
+  max-width: 88%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.93rem;
+  white-space: pre-line;
+}
+
+.demo-bubble-student {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.demo-bubble-ai {
+  align-self: flex-start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-ink);
+  border-bottom-left-radius: 4px;
+}
+
+.tutor-demo-controls {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.demo-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.demo-chip {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.demo-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Final CTA Banner */
+.cta-banner {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius-xl);
+  padding: 2.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+
+.cta-banner h2,
+.cta-banner p {
+  color: #ffffff;
+}
+
+.cta-banner p {
+  opacity: 0.92;
+  max-width: 56ch;
+  margin-bottom: 0;
+}
+
+.cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    padding: 4rem 0 4.25rem;
+  }
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+  }
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .module-preview-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cta-banner {
+    flex-direction: row;
+    align-items: center;
+    padding: 2.75rem 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .module-preview-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

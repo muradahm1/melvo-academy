@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Require authenticated user
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: Verify document ownership via userId field
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Helper: Ensure incoming write sets userId to the signed-in user
+    function setsValidOwner() {
+      return isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    // =========================================================================
+    // PUBLIC COURSE CONTENT (Read-only for students; managed via Admin SDK)
+    // =========================================================================
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /modules/{moduleId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /lessons/{lessonId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // =========================================================================
+    // PRIVATE STUDENT PROFILE
+    // =========================================================================
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == userId
+        && request.resource.data.level is string;
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid;
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // STUDENT PROGRESS & LEARNING DATA (Strictly isolated per user)
+    // =========================================================================
+    match /lessonProgress/{progressId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if setsValidOwner()
+        && request.resource.data.lessonId is string;
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /quizAttempts/{attemptId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if setsValidOwner()
+        && request.resource.data.lessonId is string
+        && request.resource.data.totalQuestions is number
+        && request.resource.data.correctCount is number;
+      allow update, delete: if false;
+    }
+
+    match /learningActivities/{activityId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if setsValidOwner()
+        && request.resource.data.type is string;
+      allow update, delete: if false;
+    }
+
+    // =========================================================================
+    // AI TUTOR CONVERSATIONS & MESSAGES
+    // =========================================================================
+    match /tutorConversations/{conversationId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if setsValidOwner();
+      allow update: if isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    match /tutorMessages/{messageId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if setsValidOwner()
+        && request.resource.data.role in ['user', 'assistant']
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 4000;
+      allow update: if false;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    // Deny all other unmatched paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

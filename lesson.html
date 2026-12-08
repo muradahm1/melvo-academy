@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barnoota — Melvo Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/courses.css" />
+</head>
+<body>
+  <header id="site-header" class="site-header"></header>
+
+  <main class="page-shell">
+    <div class="container">
+      <div class="mb-2">
+        <a href="courses.html" class="text-sm" data-i18n="lessonBackCourses">← Gara Koorsiitti Deebi'i</a>
+      </div>
+
+      <div class="lesson-layout">
+        <div>
+          <!-- Lesson Header -->
+          <section class="card lesson-section-card">
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.6rem;">
+              <span id="lesson-status-badge" class="badge badge-primary"></span>
+              <span id="lesson-duration" class="badge badge-muted"></span>
+              <span class="badge badge-accent">Sample Afaan Oromo</span>
+            </div>
+            <h1 id="lesson-title">...</h1>
+            <h2 class="text-sm muted" style="margin-top:0.4rem;">
+              <span data-i18n="lessonObjectiveTitle">Kaayyoo Barnootaa</span>:
+            </h2>
+            <p id="lesson-objective" style="margin-bottom:0;"></p>
+          </section>
+
+          <div class="alert alert-warning mb-2" data-i18n="lessonEditorialNotice">
+            Hubachiisa: Ibsaa fi hiikkaan Afaan Oromoo as keessa jiru qabiyyee fakkeenyaa gulaallii ogeessa Afaan Oromootiin mirkanaa'uu qabudha.
+          </div>
+
+          <!-- Short Video Lesson -->
+          <section class="card lesson-section-card">
+            <h2 class="lesson-section-title" data-i18n="lessonVideoTitle">Viidiyoo Gabaabaa fi Dubbii</h2>
+            <div id="video-lesson-host"></div>
+          </section>
+
+          <!-- Afaan Oromo Explanation -->
+          <section class="card lesson-section-card">
+            <h2 class="lesson-section-title" data-i18n="lessonExplainTitle">Ibsa Afaan Oromootiin</h2>
+            <div id="lesson-explanation-host"></div>
+          </section>
+
+          <!-- English Examples -->
+          <section class="card lesson-section-card">
+            <h2 class="lesson-section-title" data-i18n="lessonExamplesTitle">Fakkeenyota Ingiliffaa</h2>
+            <div id="lesson-examples-host" class="example-grid"></div>
+          </section>
+
+          <!-- Vocabulary -->
+          <section id="vocab-section" class="card lesson-section-card">
+            <h2 class="lesson-section-title" data-i18n="lessonVocabTitle">Jechoota Haaraa (Vocabulary)</h2>
+            <div id="lesson-vocab-host" class="vocab-grid"></div>
+          </section>
+
+          <!-- Practice & Quiz -->
+          <section class="card lesson-section-card">
+            <h2 class="lesson-section-title" data-i18n="lessonQuizTitle">Shaakalaa fi Qormaata</h2>
+            <div id="lesson-quiz-host"></div>
+          </section>
+        </div>
+
+        <!-- Sticky Lesson Sidebar -->
+        <aside class="lesson-sidebar" style="display:flex;flex-direction:column;gap:1rem;">
+          <section class="card">
+            <button id="lesson-complete-btn" type="button" class="btn btn-primary btn-block mb-1" data-i18n="lessonCompleteBtn">
+              Barnoota Kana Xumureera
+            </button>
+            <a id="lesson-tutor-link" href="tutor.html" class="btn btn-accent btn-block" data-i18n="lessonPracticeAiBtn">
+              Barnoota Kana Barsiisaa AI Waliin Shaakali
+            </a>
+          </section>
+
+          <section class="card">
+            <h3 style="font-size:1rem;" data-i18n="navCourses">Koorsii</h3>
+            <div id="lesson-sidebar-list" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.5rem;"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script type="module" src="js/pages/lesson.page.js"></script>
+</body>
+</html>

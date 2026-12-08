@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Auth Pages (Login & Register)
+   ========================================================================== */
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0;
+}
+
+.auth-layout {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 920px;
+  margin-inline: auto;
+  align-items: start;
+}
+
+.auth-card {
+  padding: 1.75rem;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--color-ink-muted);
+  font-size: 0.84rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.auth-aside {
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.auth-aside ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  color: var(--color-ink-secondary);
+  font-size: 0.93rem;
+}
+
+@media (min-width: 820px) {
+  .auth-layout {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+  }
+}
