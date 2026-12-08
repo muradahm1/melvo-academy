@@ -107,7 +107,16 @@ async function runTests() {
   assert.ok(oromoSupportReply.includes('Itoophiyaa'), 'Should provide Afaan Oromo support');
   console.log('✓ AI Guided Demo fallback verified.');
 
-  // 7. Verify /api/tutor serverless handler & no secrets in frontend JS
+  // 7. Verify 3D adaptive capability gating & motion module safety
+  const { shouldEnableWebGL3D } = await import('../js/components/hero-3d.js');
+  assert.equal(shouldEnableWebGL3D({ reducedMotion: true, width: 1280, coarsePointer: false, cores: 8, webglSupported: true }), false);
+  assert.equal(shouldEnableWebGL3D({ reducedMotion: false, width: 390, coarsePointer: true, cores: 8, webglSupported: true }), false);
+  assert.equal(shouldEnableWebGL3D({ reducedMotion: false, width: 1280, coarsePointer: false, cores: 2, webglSupported: true }), false);
+  assert.equal(shouldEnableWebGL3D({ reducedMotion: false, width: 1280, coarsePointer: false, cores: 8, webglSupported: true }), true);
+  await import('../js/utils/motion.js');
+  console.log('✓ Adaptive 3D capability gating & motion engine verified.');
+
+  // 8. Verify /api/tutor serverless handler & no secrets in frontend JS
   const tutorHandler = require('../api/tutor.js');
   const mockRes = () => {
     const out = { statusCode: 200, headers: {}, body: null };
